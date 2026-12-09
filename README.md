@@ -1,33 +1,102 @@
 # prompt-templates
 
-Reusable prompt templates for planning software projects with an LLM (Claude, ChatGPT, whatever you use) **before** you write any code.
+**Open-source prompts for building real projects with AI. They help you design the system, keep the model on track while it builds, and catch it when it gets things wrong.**
 
-Each template has three parts. There's a prompt you paste into the model, a fill-in section where you save what comes out, and a gut-check list that tells you whether you're ready for the next step.
+Free for everyone. Written by the community. [MIT licensed](LICENSE).
 
-## Templates
+---
 
-| Step | Template | What it gets you |
-|------|----------|------------------|
-| 1 | [`memo-template.md`](memo-template.md) | A one-page memo covering what you're building, who it's for, what "done" means, and the features list. |
-| 2 | [`poc-scope-template.md`](poc-scope-template.md) | Your memo cut down to what you have to build to prove the idea, plus what you can buy, borrow, or skip. |
+## Why this exists
 
-Use them in order: the memo comes first, and its output feeds the scope step.
+AI writes code faster than you can read it, and that's the problem.
 
-## How to use
+When an AI-built project falls apart, it's usually not because the model can't code. It's because:
 
-1. Copy a template into your project (for example `docs/memo.md`), or just open it here.
-2. Paste the prompt from **The Prompt** section into your LLM and answer its questions.
-3. Put the result in the fill-in section.
-4. Go through the gut check. If any box stays unchecked, go back and fix that before moving on.
+- **Nobody designed the system.** The AI generated a pile of features with no architecture holding them together.
+- **The model drifted.** Halfway through, it quietly stopped following the plan and nobody caught it.
+- **Bad output looked confident.** Code that only looked right got shipped and broke later.
+
+One-liners like "act as a senior engineer" won't fix any of that. What does work is a structured prompt that forces clear thinking before you build, keeps the model aligned to your spec while it works, and makes it prove its output before you trust it.
+
+This repo collects those prompts so nobody has to reinvent them for every project. They come from developers who've hit these problems and found something that works.
+
+## The three phases
+
+Every template belongs to one phase of a project:
+
+| Phase | Folder | The question it answers |
+|-------|--------|-------------------------|
+| **Plan** | [`plan/`](plan/) | What are we building, and how should the system be designed? |
+| **Build** | [`build/`](build/) | How do I keep the AI aligned to the spec while it works? |
+| **Verify** | [`verify/`](verify/) | How do I catch it when the output is wrong, incomplete, or made up? |
+
+## What's inside
+
+```
+plan/
+  project-planning/
+    01-memo.md          ← define the project before touching code
+    02-poc-scope.md     ← cut it to the smallest build that proves it works
+build/                  ← help wanted
+verify/                 ← help wanted
+```
+
+Every **topic** gets its own folder. A topic can hold one prompt or a whole sequence. When the order matters, the files are numbered (`01-`, `02-`, ...) so you know where to start.
+
+## How to use a template
+
+1. **Pick your phase.** Are you planning, building, or checking output?
+2. **Open a topic folder.** If it has several prompts, go in number order.
+3. **Paste the prompt** into the model you use: Claude, ChatGPT, Gemini, Cursor, anything. Every template is written to work with any model.
+4. **Save the output** in the template's fill-in section, or put it in your project's `docs/` folder.
+5. **Do the gut check.** Every template ends with a short checklist. If a box doesn't get checked, fix that before you move on.
+
+## Help wanted
+
+These are the topics we most want templates for. If you have a prompt that works for any of them, [contribute it](CONTRIBUTING.md).
+
+**Plan: system design**
+- [ ] Architecture review (have the AI critique a design before you build it)
+- [ ] Data modeling and schema design
+- [ ] API and interface contracts
+- [ ] Tech stack trade-offs
+
+**Build: keeping the AI aligned**
+- [ ] Project context handoff (what to tell the AI at the start of every session)
+- [ ] Breaking a spec into small tasks the AI can finish
+- [ ] Scope guardrails (stop the AI from adding things nobody asked for)
+- [ ] Resuming work after a long or broken session
+
+**Verify: catching bad output**
+- [ ] Code review against the original spec
+- [ ] Hallucination checks (made-up APIs, libraries, or functions)
+- [ ] Test generation that actually tests behavior
+- [ ] Debugging loops (when the AI keeps "fixing" the same bug)
+- [ ] Security review of AI-written code
+
+Have a topic idea but no prompt for it yet? [Open an issue](https://github.com/ordibimvy/prompt-templates/issues/new/choose) so someone else can pick it up.
 
 ## Contributing
 
-New templates and improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+Three steps:
+
+1. **Fork** this repo.
+2. **Copy [`TEMPLATE.md`](TEMPLATE.md)** into a topic folder under `plan/`, `build/`, or `verify/`. Make a new folder if the topic doesn't exist yet.
+3. **Open a pull request.**
+
+The full guide is in [CONTRIBUTING.md](CONTRIBUTING.md). The short version: share prompts you've actually used, keep them working in any model, include a gut check, and credit where you got the idea.
+
+## What makes a good template
+
+- **It solves a real problem.** You used it on an actual project and it helped.
+- **It's specific.** "Review my code" is a wish. "Compare this code to the spec, then list every requirement it misses" is a prompt.
+- **It pushes back.** The best prompts tell the AI to challenge vague answers instead of going along with them.
+- **It tells you whether it worked.** Every template ends with a gut check.
 
 ## Credits
 
-The memo and proof-of-concept prompts are adapted from content by Austin Marchese (@austin.marchese). The template structure and wording around those prompts are original to this repo.
+The `project-planning` prompts are adapted from content by Austin Marchese (@austin.marchese). Each contributor is credited in the templates they write.
 
 ## License
 
-[MIT](LICENSE). You can use, copy, and modify these templates as you like, including commercially; just keep the license notice.
+[MIT](LICENSE). You can use these templates for anything, personal or commercial, and copy, change, or share them freely. If you redistribute the repo's contents, keep the license notice.

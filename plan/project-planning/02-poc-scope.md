@@ -1,6 +1,6 @@
 # Proof-of-Concept Scope Template
 
-> Step 2 after `memo-template.md`. Take your memo and cut it down to what actually proves the idea works.
+> Step 2 after [`01-memo.md`](01-memo.md). Take your memo and cut it down to what actually proves the idea works.
 
 _Prompt adapted from @austin.marchese._
 
@@ -8,7 +8,7 @@ _Prompt adapted from @austin.marchese._
 
 ## How to use
 
-1. Finish your memo first (see `memo-template.md`).
+1. Finish your memo first (see [`01-memo.md`](01-memo.md)).
 2. Paste the memo into Claude (or any LLM), then paste the prompt below.
 3. Copy the two lists into the **Scope** section at the bottom.
 4. Build ONLY List A. Everything in List B gets bought, borrowed, or skipped.

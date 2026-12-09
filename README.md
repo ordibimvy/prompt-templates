@@ -1,2 +1,33 @@
 # prompt-templates
-This holds reusable prompt templates that I can use for my coding development. 
+
+Reusable prompt templates for planning software projects with an LLM (Claude, ChatGPT, whatever you use) **before** you write any code.
+
+Each template has three parts. There's a prompt you paste into the model, a fill-in section where you save what comes out, and a gut-check list that tells you whether you're ready for the next step.
+
+## Templates
+
+| Step | Template | What it gets you |
+|------|----------|------------------|
+| 1 | [`memo-template.md`](memo-template.md) | A one-page memo covering what you're building, who it's for, what "done" means, and the features list. |
+| 2 | [`poc-scope-template.md`](poc-scope-template.md) | Your memo cut down to what you have to build to prove the idea, plus what you can buy, borrow, or skip. |
+
+Use them in order: the memo comes first, and its output feeds the scope step.
+
+## How to use
+
+1. Copy a template into your project (for example `docs/memo.md`), or just open it here.
+2. Paste the prompt from **The Prompt** section into your LLM and answer its questions.
+3. Put the result in the fill-in section.
+4. Go through the gut check. If any box stays unchecked, go back and fix that before moving on.
+
+## Contributing
+
+New templates and improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
+## Credits
+
+The memo and proof-of-concept prompts are adapted from content by Austin Marchese (@austin.marchese). The template structure and wording around those prompts are original to this repo.
+
+## License
+
+[MIT](LICENSE). You can use, copy, and modify these templates as you like, including commercially; just keep the license notice.

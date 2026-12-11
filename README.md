@@ -45,8 +45,12 @@ plan/
   project-planning/
     01-memo.md          ← define the project before touching code
     02-poc-scope.md     ← cut it to the smallest build that proves it works
-build/                  ← help wanted
-verify/                 ← help wanted
+build/
+  scope-guardrails/
+    01-scope-guardrails.md  ← stop the AI from drifting or touching unrelated files
+verify/
+  hardening/
+    01-harden.md        ← cut scope, test the must-do list, stop when it all passes
 collections/
   career-vault/         ← 50 career prompts by Disleve Kanku
 ```
@@ -82,14 +86,14 @@ These are the topics we most want templates for. If you have a prompt that works
 **Build: keeping the AI aligned**
 - [ ] Project context handoff (what to tell the AI at the start of every session)
 - [ ] Breaking a spec into small tasks the AI can finish
-- [ ] Scope guardrails (stop the AI from adding things nobody asked for)
+- [x] Scope guardrails (stop the AI from adding things nobody asked for) → [`build/scope-guardrails/`](build/scope-guardrails/)
 - [ ] Naming conventions and "where to look" maps for your codebase
 - [ ] Resuming work after a long or broken session
 
 **Verify: catching bad output**
 - [ ] Code review against the original spec
 - [ ] Hallucination checks (made-up APIs, libraries, or functions)
-- [ ] Test generation that actually tests behavior
+- [x] Test generation that actually tests behavior → [`verify/hardening/`](verify/hardening/)
 - [ ] Debugging loops (when the AI keeps "fixing" the same bug)
 - [ ] Security review of AI-written code
 
@@ -115,9 +119,26 @@ The full guide is in [CONTRIBUTING.md](CONTRIBUTING.md). The short version: shar
 ## Credits
 
 - **The Career Vault** was created by **Disleve Kanku** (creator of AI Career Coach Pro) and is shared here under the MIT License with his permission.
-- The `project-planning` prompts are adapted from content by Austin Marchese (@austin.marchese).
+- The `project-planning` and `hardening` prompts are adapted from content by Austin Marchese (@austin.marchese).
+- The `scope-guardrails` prompt was contributed by @zalhinai006.
 - The 60-30-10 model comes from Vamshi Pokala.
 - Every contributor is credited in the templates they write.
+
+## History
+
+How the repo got here, newest first.
+
+| Date | Change |
+|------|--------|
+| 2026-12-11 | Added [`verify/hardening/01-harden.md`](verify/hardening/01-harden.md), the first Verify template: cut scope, build a must-do test table, iterate until every row passes. Filled in the `build/` and `verify/` topic indexes. |
+| 2026-12-09 | Added [`build/scope-guardrails/`](build/scope-guardrails/), the first Build template, by @zalhinai006 (PR #3). |
+| 2026-12-09 | Added [The Career Vault](collections/career-vault/), 50 career prompts by Disleve Kanku (PR #2). |
+| 2026-12-09 | Restructured the repo into `plan/`, `build/`, and `verify/` phases around the 60-30-10 model, added `TEMPLATE.md` plus issue and PR templates, and rewrote this README around the community mission. |
+| 2026-12-09 | Open-source prep: MIT license, contributor guide, public-facing README (PR #1). |
+| 2026-12-08 | First upload: the pre-build memo and proof-of-concept scope templates. |
+| 2026-12-08 | Initial commit. |
+
+Full details are in the [commit history](https://github.com/ordibimvy/prompt-templates/commits/main).
 
 ## License
 

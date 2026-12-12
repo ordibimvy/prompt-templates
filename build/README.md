@@ -4,6 +4,8 @@ Prompts for **keeping the AI aligned while it writes code**: handing it the righ
 
 ## Topics
 
-None yet. This phase needs contributors.
+| Topic | What it covers |
+|-------|----------------|
+| [`scope-guardrails/`](scope-guardrails/) | Stop a coding agent from drifting, over-engineering, or refactoring files you didn't ask it to touch |
 
-Good first contributions: a project-context handoff prompt, a task breakdown prompt, or scope guardrails. See the **Help wanted** list in the [main README](../README.md#help-wanted) and the [contributing guide](../CONTRIBUTING.md).
+Want to add a project-context handoff or a task breakdown prompt? See the **Help wanted** list in the [main README](../README.md#help-wanted) and the [contributing guide](../CONTRIBUTING.md).
